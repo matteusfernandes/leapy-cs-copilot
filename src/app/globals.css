@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+/* Realce da seção citada no visualizador de documentos */
+.cited-section {
+  @apply bg-leap-50 ring-1 ring-leap-100 rounded-md;
+  animation: cited-pulse 1.6s ease-out 1;
+}
+
+@keyframes cited-pulse {
+  0% { background-color: #DBDDFE; }
+  100% { background-color: #EEEFFE; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cited-section { animation: none; }
+}
+
+/* Entrada suave das respostas — conversa, não formulário */
+.answer-enter {
+  animation: answer-in 0.35s ease-out;
+}
+
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-enter { animation: none; }
+}
